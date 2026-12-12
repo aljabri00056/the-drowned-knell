@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THE DROWNED KNELL — $5</title>
+  <meta name="description" content="This is definitely not a virus. $5, discounted from $60." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="THE DROWNED KNELL — $5 (Was $60)" />
+  <meta property="og:description" content="This is definitely not a virus." />
+  <meta property="og:url" content="https://aljabri00056.github.io/the-drowned-knell/" />
+  <meta property="og:image" content="https://aljabri00056.github.io/the-drowned-knell/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#080a0f" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23090b10'/%3E%3Cpath d='M16 5l8 11-8 11-8-11z' fill='none' stroke='%23d8b878' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='2.4' fill='%23e8cea0'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090d;
+      --gold-light: #faf4e8;
+      --gold-mid: #d8b878;
+      --gold-deep: #b89454;
+      --gold-line: rgba(206, 176, 118, 0.24);
+      --ivory: #ebe3d3;
+      --muted: #a49e93;
+      --crimson: #ce5244;
+      --pill-bg: rgba(72, 22, 22, 0.82);
+      --pill-border: rgba(192, 108, 92, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--ivory);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Full-bleed atmospheric stage */
+    .stage {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      background-color: var(--bg);
+      background-image: url("./bg.jpg");
+      background-size: cover;
+      background-position: 64% center;
+      overflow: hidden;
+    }
+
+    /* Velvety left scrim & vignette */
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(7, 9, 13, 0.84) 0%, rgba(7, 9, 13, 0.68) 32%, rgba(7, 9, 13, 0.16) 62%, rgba(7, 9, 13, 0.22) 100%),
+        radial-gradient(ellipse at 58% 48%, transparent 45%, rgba(6, 8, 12, 0.58) 100%);
+      pointer-events: none;
+    }
+
+    /* Architectural gold hairline frame + corner ticks */
+    .frame {
+      position: fixed;
+      inset: 26px;
+      border: 1px solid var(--gold-line);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .tick {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: rgba(226, 196, 136, 0.72);
+      border-style: solid;
+      border-width: 0;
+    }
+    .tick.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+    .tick.tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+    .tick.bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+    .tick.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+    /* Hero column */
+    .hero {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      max-width: 620px;
+      padding: 72px 48px 72px clamp(48px, 7vw, 128px);
+      animation: fadeUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .title-the {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(1rem, 1.8vw, 1.55rem);
+      letter-spacing: 0.46em;
+      background: linear-gradient(180deg, #e8d5ae 0%, #ba965b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+      padding-left: 3px;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+    }
+
+    h1 {
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(2.85rem, 5.4vw, 4.75rem);
+      line-height: 1.04;
+      letter-spacing: 0.08em;
+      background: linear-gradient(180deg, var(--gold-light) 0%, #d4b478 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.75));
+    }
+
+    h1 .line-two {
+      display: block;
+      letter-spacing: 0.14em;
+    }
+
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 26px 0 22px;
+      max-width: 420px;
+    }
+
+    .rule-diamond {
+      width: 7px;
+      height: 7px;
+      background: rgba(226, 192, 128, 0.92);
+      transform: rotate(45deg);
+      flex: none;
+    }
+
+    .rule-line {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(216, 184, 122, 0.75) 0%, rgba(216, 184, 122, 0) 100%);
+    }
+
+    .quip {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: clamp(1.3rem, 2vw, 1.75rem);
+      font-weight: 400;
+      color: #f0e9da;
+      letter-spacing: 0.015em;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.7);
+      margin-bottom: 34px;
+    }
+
+    /* Open luxury price lockup */
+    .price-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 22px;
+      margin-bottom: 34px;
+    }
+
+    .price-now {
+      position: relative;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(4rem, 6.2vw, 5.8rem);
+      line-height: 0.92;
+      background: linear-gradient(180deg, #fef6e4 0%, #dab46c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 28px rgba(214, 172, 98, 0.22));
+    }
+
+    .price-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .badge-off {
+      display: inline-block;
+      font-family: "Inter", sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: #f6e4d6;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 2px;
+      padding: 4px 9px;
+      line-height: 1;
+    }
+
+    .price-old {
+      position: relative;
+      display: inline-block;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: clamp(1.9rem, 2.7vw, 2.55rem);
+      line-height: 1;
+      color: rgba(176, 170, 160, 0.85);
+      padding: 0 2px;
+    }
+
+    .price-old::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 52%;
+      height: 2px;
+      background: rgba(206, 82, 68, 0.92);
+      transform: rotate(-16deg);
+      border-radius: 2px;
+    }
+
+    /* Action buttons */
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-buy {
+      appearance: none;
+      cursor: pointer;
+      border: 1px solid rgba(224, 192, 128, 0.62);
+      background: linear-gradient(180deg, rgba(218, 180, 108, 0.22) 0%, rgba(168, 128, 64, 0.14) 100%);
+      color: #faf3e4;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 15px 30px;
+      border-radius: 2px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.25s ease;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-1px);
+      border-color: rgba(246, 224, 174, 0.92);
+      background: linear-gradient(180deg, rgba(226, 190, 120, 0.34) 0%, rgba(178, 138, 72, 0.22) 100%);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 26px rgba(216, 180, 110, 0.2);
+    }
+
+    .btn-buy:active {
+      transform: translateY(0);
+    }
+
+    .btn-qr {
+      appearance: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(206, 176, 118, 0.28);
+      background: rgba(12, 15, 22, 0.62);
+      color: rgba(235, 227, 211, 0.85);
+      font-family: "Inter", sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 15px 16px;
+      border-radius: 2px;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-qr:hover {
+      border-color: rgba(224, 192, 128, 0.65);
+      color: #faf4e8;
+      background: rgba(18, 22, 32, 0.82);
+    }
+
+    .btn-buy:focus-visible,
+    .btn-qr:focus-visible,
+    .modal-close:focus-visible,
+    .pay-btn:focus-visible,
+    .dl-btn:focus-visible,
+    .copy-btn:focus-visible {
+      outline: 2px solid rgba(232, 200, 138, 0.85);
+      outline-offset: 2px;
+    }
+
+    /* Compact floating QR popover */
+    .qr-popover {
+      position: fixed;
+      left: clamp(48px, 7vw, 128px);
+      bottom: 48px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      background: rgba(10, 13, 19, 0.94);
+      border: 1px solid rgba(216, 184, 122, 0.35);
+      border-radius: 3px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .qr-popover.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .qr-box {
+      width: 96px;
+      height: 96px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid rgba(216, 184, 122, 0.45);
+      flex: none;
+    }
+
+    .qr-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      shape-rendering: crispEdges;
+    }
+
+    .qr-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 148px;
+    }
+
+    .qr-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      color: #efe4ce;
+    }
+
+    .qr-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .copy-btn {
+      appearance: none;
+      cursor: pointer;
+      align-self: flex-start;
+      border: 1px solid rgba(206, 176, 118, 0.34);
+      background: rgba(216, 184, 122, 0.08);
+      color: #e9dcc2;
+      font-family: "Inter", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 2px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      border-color: rgba(226, 196, 136, 0.7);
+      background: rgba(216, 184, 122, 0.16);
+    }
+
+    /* Fake Paywall Modal */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(4, 6, 10, 0.76);
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+    }
+
+    .backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      background: linear-gradient(180deg, rgba(16, 20, 29, 0.97) 0%, rgba(10, 12, 18, 0.98) 100%);
+      border: 1px solid rgba(216, 184, 122, 0.34);
+      border-radius: 3px;
+      padding: 30px 28px 28px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.78);
+      transform: translateY(10px) scale(0.985);
+      transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .backdrop.open .modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: rgba(210, 202, 190, 0.65);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .modal-close:hover {
+      color: #faf4e8;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .modal-eyebrow {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+    }
+
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(206, 176, 118, 0.16);
+      border-bottom: 1px solid rgba(206, 176, 118, 0.16);
+      margin-bottom: 20px;
+    }
+
+    .order-name {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--ivory);
+    }
+
+    .order-sub {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .order-price {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .order-old {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1rem;
+      color: rgba(164, 158, 147, 0.7);
+      text-decoration: line-through;
+      text-decoration-color: rgba(206, 82, 68, 0.85);
+      margin-right: 8px;
+    }
+
+    .order-new {
+      font-family: "Cinzel", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f4e2bc;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .methods {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .method {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border: 1px solid rgba(206, 176, 118, 0.18);
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .method:hover {
+      border-color: rgba(216, 184, 122, 0.42);
+    }
+
+    .method input {
+      accent-color: #d8b878;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .method:has(input:checked) {
+      border-color: rgba(224, 192, 128, 0.65);
+      background: rgba(216, 184, 122, 0.08);
+    }
+
+    .method-main {
+      font-size: 0.88rem;
+      color: var(--ivory);
+      font-weight: 500;
+    }
+
+    .method-note {
+      display: block;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .oath {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.05rem;
+      color: #e4dccb;
+      margin-bottom: 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .oath input {
+      accent-color: #d8b878;
+      margin-top: 5px;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+      flex: none;
+    }
+
+    .oath-hint {
+      min-height: 18px;
+      font-size: 0.76rem;
+      color: #e58a7e;
+      margin: -10px 0 12px;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .oath-hint.show {
+      opacity: 1;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.24s ease;
+    }
+
+    .pay-btn,
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(232, 200, 138, 0.72);
+      background: linear-gradient(180deg, rgba(224, 186, 114, 0.28) 0%, rgba(176, 136, 68, 0.18) 100%);
+      color: #fcf6ea;
+      font-family: "Cinzel", Georgia, serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 14px 20px;
+      border-radius: 2px;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .pay-btn:hover,
+    .dl-btn:hover {
+      border-color: #f6e1b2;
+      background: linear-gradient(180deg, rgba(232, 196, 126, 0.4) 0%, rgba(186, 146, 76, 0.26) 100%);
+      transform: translateY(-1px);
+    }
+
+    /* Processing state */
+    .state { display: none; }
+    .state.active { display: block; }
+
+    .processing-wrap {
+      padding: 36px 8px 32px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(216, 184, 122, 0.2);
+      border-top-color: #e6c687;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .proc-text {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.22rem;
+      color: #ede4d2;
+    }
+
+    /* Unlocked state */
+    .waived-pill {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #d9edd4;
+      background: rgba(34, 72, 46, 0.65);
+      border: 1px solid rgba(114, 184, 134, 0.5);
+      border-radius: 2px;
+      padding: 5px 10px;
+      margin-bottom: 14px;
+    }
+
+    .unlocked-sub {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: 1.18rem;
+      color: #dcd3c2;
+      margin: -10px 0 22px;
+      line-height: 1.45;
+    }
+
+    .dl-meta {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .unlocked-qr-row {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(206, 176, 118, 0.16);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .unlocked-qr-row .qr-box {
+      width: 74px;
+      height: 74px;
+    }
+
+    .unlocked-qr-copy {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 7px;
+    }
+
+    @media (max-width: 760px) {
+      .stage {
+        background-position: 72% center;
+        align-items: flex-end;
+      }
+      .stage::before {
+        background:
+          linear-gradient(180deg, rgba(7, 9, 13, 0.25) 0%, rgba(7, 9, 13, 0.72) 48%, rgba(7, 9, 13, 0.94) 100%);
+      }
+      .frame {
+        inset: 14px;
+      }
+      .hero {
+        padding: 48px 30px 56px;
+      }
+      .qr-popover {
+        left: 24px;
+        right: 24px;
+        bottom: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame" aria-hidden="true">
+    <span class="tick tl"></span>
+    <span class="tick tr"></span>
+    <span class="tick bl"></span>
+    <span class="tick br"></span>
+  </div>
+
+  <main class="stage">
+    <section class="hero" aria-label="The Drowned Knell">
+      <div class="title-the">THE</div>
+      <h1>DROWNED<span class="line-two">KNELL</span></h1>
+
+      <div class="rule" aria-hidden="true">
+        <span class="rule-diamond"></span>
+        <span class="rule-line"></span>
+      </div>
+
+      <p class="quip">This is definitely not a virus.</p>
+
+      <div class="price-lockup" aria-label="Price: $5, discounted 92% from $60">
+        <span class="price-now">$5</span>
+        <span class="price-meta">
+          <span class="badge-off">92% OFF</span>
+          <span class="price-old">$60</span>
+        </span>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-buy" id="openPaywall">Buy Now — $5</button>
+        <button type="button" class="btn-qr" id="toggleQr" aria-expanded="false" aria-controls="qrPopover" title="Show QR code">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="4.5" height="4.5" />
+            <rect x="10" y="1.5" width="4.5" height="4.5" />
+            <rect x="1.5" y="10" width="4.5" height="4.5" />
+            <path d="M10 10h2v2h-2zM13.5 10v4.5H10" />
+          </svg>
+          QR
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Compact QR code popover -->
+  <aside class="qr-popover" id="qrPopover" aria-label="Share via QR code">
+    <div class="qr-box">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" class="qr-svg" role="img" aria-label="QR code for The Drowned Knell"><path fill="#f4ede0" d="M0 0h37v37h-37z"/><path stroke="#0d1016" d="M2 2.5h7m1 0h5m1 0h1m3 0h1m7 0h7m-33 1h1m5 0h1m1 0h3m1 0h1m3 0h2m1 0h4m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h4m1 0h5m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h4m2 0h1m3 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h4m1 0h2m1 0h2m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m2 0h3m5 0h4m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-22 1h3m5 0h2m2 0h2m-25 1h1m2 0h8m4 0h3m1 0h1m3 0h3m2 0h1m1 0h3m-33 1h2m1 0h1m1 0h1m1 0h6m1 0h2m2 0h3m1 0h2m4 0h3m-30 1h1m1 0h4m1 0h2m4 0h2m1 0h2m1 0h4m1 0h2m1 0h5m-31 1h1m1 0h2m6 0h1m1 0h2m1 0h1m1 0h2m2 0h5m2 0h1m-29 1h1m2 0h4m1 0h5m1 0h5m2 0h2m1 0h1m4 0h1m-32 1h1m1 0h2m4 0h1m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m-30 1h2m1 0h4m1 0h2m2 0h2m1 0h1m1 0h1m2 0h2m3 0h1m2 0h2m-31 1h2m3 0h1m2 0h3m3 0h2m3 0h1m5 0h1m1 0h1m2 0h1m1 0h1m-31 1h1m1 0h5m2 0h1m1 0h2m4 0h1m4 0h6m-30 1h1m2 0h1m1 0h1m2 0h3m4 0h2m2 0h1m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m-33 1h2m1 0h1m1 0h2m1 0h4m1 0h1m1 0h2m2 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m-33 1h3m8 0h5m1 0h3m3 0h3m2 0h5m-29 1h1m1 0h3m1 0h1m2 0h3m3 0h1m3 0h2m2 0h1m1 0h1m-30 1h5m3 0h2m3 0h1m2 0h1m1 0h1m1 0h1m1 0h3m2 0h3m-30 1h1m1 0h2m1 0h2m2 0h1m2 0h1m1 0h4m2 0h2m1 0h2m1 0h3m1 0h3m-33 1h1m1 0h1m1 0h2m1 0h2m1 0h1m1 0h2m2 0h3m3 0h2m1 0h1m2 0h1m1 0h2m-32 1h4m1 0h2m2 0h4m1 0h3m2 0h1m2 0h8m1 0h2m-25 1h5m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m1 0h1m-31 1h7m1 0h3m2 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h3m1 0h3m5 0h1m1 0h3m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h1m3 0h4m1 0h2m1 0h1m2 0h6m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m8 0h4m1 0h1m2 0h3m-33 1h1m1 0h3m1 0h1m4 0h1m4 0h4m1 0h2m2 0h1m1 0h6m-33 1h1m5 0h1m2 0h1m1 0h1m1 0h4m1 0h1m7 0h7m-33 1h7m1 0h1m1 0h2m1 0h1m3 0h1m2 0h1m1 0h3m2 0h3"/></svg>
+    </div>
+    <div class="qr-info">
+      <div class="qr-title">Scan to Share</div>
+      <div class="qr-sub">Send this page to your squad.</div>
+      <button type="button" class="copy-btn" data-copy="https://aljabri00056.github.io/the-drowned-knell/">Copy Link</button>
+    </div>
+  </aside>
+
+  <!-- Playful Fake Paywall Modal -->
+  <div class="backdrop" id="paywallBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal">
+      <button type="button" class="modal-close" id="closePaywall" aria-label="Close">&times;</button>
+
+      <!-- Step 1: Playful Fake Checkout -->
+      <div class="state active" id="stateCheckout">
+        <div class="modal-eyebrow">Checkout</div>
+        <h2 class="modal-title" id="modalHeading">THE DROWNED KNELL</h2>
+
+        <div class="order-row">
+          <div>
+            <span class="order-name">Full Game</span>
+            <span class="order-sub">Windows x64 &middot; 1&ndash;4 Players</span>
+          </div>
+          <div class="order-price">
+            <span class="order-old">$60</span>
+            <span class="order-new">$5.00</span>
+          </div>
+        </div>
+
+        <div class="section-label">Payment Method</div>
+        <div class="methods">
+          <label class="method">
+            <input type="radio" name="paymethod" value="vibes" checked />
+            <span>
+              <span class="method-main">Friendship &amp; Good Vibes</span>
+              <span class="method-note">Instant approval</span>
+            </span>
+          </label>
+          <label class="method">
+            <input type="radio" name="paymethod" value="revive" />
+            <span>
+              <span class="method-main">Emotional Support in Co-op</span>
+              <span class="method-note">Must revive me first</span>
+            </span>
+          </label>
+          <label class="method">
+            <input type="radio" name="paymethod" value="lie" />
+            <span>
+              <span class="method-main">I&rsquo;ll Pay You Back Next Week</span>
+              <span class="method-note">Statistically unlikely</span>
+            </span>
+          </label>
+        </div>
+
+        <label class="oath" id="oathLabel">
+          <input type="checkbox" id="oathCheck" />
+          <span>I solemnly swear this is definitely not a virus.</span>
+        </label>
+        <div class="oath-hint" id="oathHint" role="alert">Swear it first.</div>
+
+        <button type="button" class="pay-btn" id="payBtn">Pay $5.00</button>
+      </div>
+
+      <!-- Step 2: Brief dramatic fake processing -->
+      <div class="state" id="stateProcessing">
+        <div class="processing-wrap">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="proc-text" id="procText">Checking your vibe&hellip;</p>
+        </div>
+      </div>
+
+      <!-- Step 3: Unlocked Real Download -->
+      <div class="state" id="stateUnlocked">
+        <span class="waived-pill">Friend Discount &middot; $0.00</span>
+        <h2 class="modal-title">Just kidding.</h2>
+        <p class="unlocked-sub">Keep your five bucks. Grab the build and hop in.</p>
+
+        <a
+          class="dl-btn"
+          id="downloadLink"
+          href="https://github.com/aljabri00056/the-drowned-knell/releases/download/v1.0.0/TheDrownedKnell_Win64.zip"
+          download
+        >
+          Download Game (1.03 GB)
+        </a>
+
+        <p class="dl-meta">Extract the zip and run <strong>TheDrownedKnell.exe</strong> &middot; Windows x64</p>
+
+        <div class="unlocked-qr-row">
+          <div class="qr-box">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 41 41" class="qr-svg" role="img" aria-label="QR code to directly download The Drowned Knell"><path fill="#f4ede0" d="M0 0h41v41h-41z"/><path stroke="#0d1016" d="M2 2.5h7m1 0h4m2 0h1m2 0h1m3 0h1m3 0h1m4 0h7m-37 1h1m5 0h1m4 0h2m3 0h2m1 0h1m1 0h1m3 0h1m2 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h4m1 0h1m4 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h7m1 0h3m1 0h2m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m3 0h3m1 0h4m1 0h3m2 0h3m3 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m1 0h1m2 0h1m1 0h3m4 0h2m3 0h1m1 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h2m2 0h1m2 0h1m2 0h1m2 0h4m-29 1h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h6m3 0h2m1 0h2m2 0h1m5 0h1m-37 1h1m1 0h1m4 0h1m1 0h2m2 0h3m1 0h3m1 0h3m2 0h3m3 0h1m2 0h1m-36 1h7m1 0h1m3 0h1m2 0h2m4 0h4m2 0h2m2 0h6m-36 1h1m3 0h1m2 0h3m6 0h2m3 0h2m2 0h1m4 0h2m1 0h1m-34 1h1m1 0h2m1 0h3m3 0h1m2 0h2m1 0h3m3 0h1m1 0h2m2 0h2m1 0h1m1 0h2m-37 1h1m2 0h3m2 0h1m1 0h1m1 0h1m1 0h3m6 0h1m2 0h2m4 0h4m-34 1h3m1 0h1m1 0h1m1 0h1m1 0h5m1 0h4m3 0h4m1 0h1m1 0h1m2 0h2m-36 1h3m4 0h2m2 0h1m1 0h2m2 0h2m8 0h4m2 0h1m1 0h1m-37 1h2m1 0h2m1 0h4m1 0h2m5 0h3m1 0h4m1 0h2m1 0h1m2 0h4m-37 1h2m2 0h2m3 0h1m1 0h5m2 0h3m1 0h1m4 0h3m1 0h1m1 0h1m-33 1h1m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m3 0h7m1 0h2m7 0h1m-37 1h1m1 0h1m2 0h1m1 0h4m1 0h2m1 0h2m1 0h2m2 0h2m1 0h2m3 0h4m2 0h1m-36 1h1m1 0h1m2 0h2m1 0h1m3 0h3m1 0h2m4 0h2m1 0h2m1 0h5m1 0h2m-37 1h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m3 0h1m3 0h1m3 0h2m2 0h5m-35 1h2m2 0h2m2 0h3m1 0h1m1 0h4m1 0h1m2 0h1m1 0h3m1 0h1m4 0h1m1 0h1m-37 1h1m2 0h1m4 0h1m1 0h3m1 0h2m1 0h4m3 0h1m3 0h2m1 0h6m-37 1h2m1 0h4m5 0h1m3 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h2m1 0h1m2 0h1m-37 1h1m1 0h4m2 0h2m1 0h1m2 0h5m4 0h1m2 0h2m3 0h2m1 0h2m-36 1h3m1 0h4m1 0h1m2 0h2m1 0h3m1 0h3m4 0h2m2 0h3m1 0h3m-37 1h1m1 0h1m2 0h1m1 0h2m2 0h2m2 0h2m2 0h1m8 0h3m1 0h3m1 0h1m-37 1h1m1 0h1m2 0h3m1 0h2m2 0h1m1 0h3m4 0h1m1 0h2m2 0h5m1 0h2m-28 1h2m3 0h1m1 0h1m1 0h1m1 0h2m3 0h1m1 0h1m1 0h1m3 0h4m-36 1h7m4 0h2m2 0h3m1 0h1m2 0h3m3 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h3m1 0h2m1 0h1m1 0h1m3 0h1m2 0h1m1 0h2m3 0h2m2 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m1 0h3m2 0h3m4 0h1m1 0h1m1 0h8m1 0h2m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h2m4 0h3m1 0h3m1 0h2m2 0h2m-31 1h1m1 0h3m1 0h1m2 0h5m1 0h4m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m-37 1h1m5 0h1m1 0h1m1 0h2m5 0h2m1 0h1m2 0h1m3 0h1m1 0h3m1 0h4m-37 1h7m1 0h4m2 0h3m2 0h2m2 0h2m3 0h2m2 0h1m3 0h1"/></svg>
+          </div>
+          <div>
+            <div class="unlocked-qr-copy">Scan or copy the direct download link for your friends.</div>
+            <button type="button" class="copy-btn" data-copy="https://github.com/aljabri00056/the-drowned-knell/releases/download/v1.0.0/TheDrownedKnell_Win64.zip">Copy Direct Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const backdrop = document.getElementById("paywallBackdrop");
+      const openBtn = document.getElementById("openPaywall");
+      const closeBtn = document.getElementById("closePaywall");
+      const payBtn = document.getElementById("payBtn");
+      const oathCheck = document.getElementById("oathCheck");
+      const oathLabel = document.getElementById("oathLabel");
+      const oathHint = document.getElementById("oathHint");
+      const procText = document.getElementById("procText");
+
+      const stateCheckout = document.getElementById("stateCheckout");
+      const stateProcessing = document.getElementById("stateProcessing");
+      const stateUnlocked = document.getElementById("stateUnlocked");
+
+      const toggleQr = document.getElementById("toggleQr");
+      const qrPopover = document.getElementById("qrPopover");
+
+      let unlocked = false;
+
+      function showState(el) {
+        [stateCheckout, stateProcessing, stateUnlocked].forEach((s) => s.classList.remove("active"));
+        el.classList.add("active");
+      }
+
+      function openModal() {
+        qrPopover.classList.remove("open");
+        toggleQr.setAttribute("aria-expanded", "false");
+        showState(unlocked ? stateUnlocked : stateCheckout);
+        backdrop.classList.add("open");
+        setTimeout(() => closeBtn.focus(), 50);
+      }
+
+      function closeModal() {
+        backdrop.classList.remove("open");
+      }
+
+      openBtn.addEventListener("click", openModal);
+      closeBtn.addEventListener("click", closeModal);
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeModal();
+      });
+
+      oathCheck.addEventListener("change", () => {
+        if (oathCheck.checked) oathHint.classList.remove("show");
+      });
+
+      payBtn.addEventListener("click", () => {
+        if (!oathCheck.checked) {
+          oathHint.classList.add("show");
+          oathLabel.classList.remove("shake");
+          void oathLabel.offsetWidth;
+          oathLabel.classList.add("shake");
+          return;
+        }
+        showState(stateProcessing);
+        procText.textContent = "Checking your vibe\u2026";
+        setTimeout(() => {
+          procText.textContent = "Applying 100% Friend Discount\u2026";
+        }, 480);
+        setTimeout(() => {
+          unlocked = true;
+          openBtn.textContent = "Download Game — Free";
+          showState(stateUnlocked);
+        }, 1050);
+      });
+
+      toggleQr.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const next = !qrPopover.classList.contains("open");
+        qrPopover.classList.toggle("open", next);
+        toggleQr.setAttribute("aria-expanded", String(next));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (qrPopover.classList.contains("open") && !qrPopover.contains(e.target) && e.target !== toggleQr) {
+          qrPopover.classList.remove("open");
+          toggleQr.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeModal();
+          qrPopover.classList.remove("open");
+          toggleQr.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const text = btn.getAttribute("data-copy");
+          const prev = btn.textContent;
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = "Copied";
+          } catch {
+            btn.textContent = "Copy manually";
+          }
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
