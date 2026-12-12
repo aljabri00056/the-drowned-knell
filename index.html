@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>THE DROWNED KNELL — $5</title>
-  <meta name="description" content="A completely real AAA game. This is definitely not a virus. $5, discounted from $60." />
+  <meta name="description" content="A genuine AAA masterpiece. This is definitely not a virus. $5, discounted from $60." />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="THE DROWNED KNELL — $5 (Was $60)" />
-  <meta property="og:description" content="A completely real AAA game. This is definitely not a virus." />
+  <meta property="og:description" content="A genuine AAA masterpiece. This is definitely not a virus." />
   <meta property="og:url" content="https://knell.by-aj.com/" />
   <meta property="og:image" content="https://knell.by-aj.com/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -697,7 +697,7 @@
         <span class="rule-line"></span>
       </div>
 
-      <div class="aaa-tag">A Completely Real AAA Game</div>
+      <div class="aaa-tag">A Genuine AAA Masterpiece</div>
       <p class="quip">This is definitely not a virus.</p>
 
       <div class="price-lockup" aria-label="Price: $5, discounted 92% from $60">
@@ -739,7 +739,7 @@
               <span>$60.00</span>
             </div>
             <div class="summary-row discount">
-              <span>Totally Legit Discount (92% off)</span>
+              <span>Launch Discount (92% off)</span>
               <span>&minus;$55.00</span>
             </div>
             <div class="summary-row total">
@@ -762,7 +762,7 @@
 
           <p class="pay-footnote">
             Apple Pay is the only accepted payment method.<br />
-            Cards, cash, and crypto are strictly rejected.
+            Cards, cash, and crypto are not accepted.
           </p>
         </div>
 
@@ -777,7 +777,7 @@
               </svg>
             </div>
             <div class="proc-title" id="procTitle">Processing Apple Pay&hellip;</div>
-            <div class="proc-sub" id="procSub">Contacting Apple&rsquo;s finest servers</div>
+            <div class="proc-sub" id="procSub">Authorizing $5.00</div>
           </div>
         </div>
 
@@ -788,10 +788,10 @@
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M3 8.5l3.2 3.2L13 4.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
-              Paid $0.00 (Jk)
+              Payment confirmed &middot; $5.00
             </div>
-            <h2 class="unlocked-heading">You didn&rsquo;t actually pay anything.</h2>
-            <p class="unlocked-copy">It&rsquo;s free. Download the build, unzip it, and run <strong>TheDrownedKnell.exe</strong>.</p>
+            <h2 class="unlocked-heading">Thank you for your purchase.</h2>
+            <p class="unlocked-copy">Your copy is ready. Unzip the archive and run <strong>TheDrownedKnell.exe</strong>.</p>
           </div>
 
           <a
@@ -816,7 +816,7 @@
         <svg width="11" height="12" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true">
           <path d="M9.5 6V4.5a3.5 3.5 0 10-7 0V6H1.5A1.5 1.5 0 000 7.5v5A1.5 1.5 0 001.5 14h9a1.5 1.5 0 001.5-1.5v-5A1.5 1.5 0 0010.5 6h-1zm-5.5-1.5a2 2 0 114 0V6H4V4.5z" />
         </svg>
-        <span>100% Real Checkout &middot; Definitely Not a Virus</span>
+        <span>Secure Checkout &middot; Definitely Not a Virus</span>
       </div>
     </div>
   </div>
@@ -877,23 +877,23 @@
         clearTimers();
         ringBox.classList.remove("done");
         procTitle.textContent = "Processing Apple Pay\u2026";
-        procSub.textContent = "Contacting Apple\u2019s finest servers";
+        procSub.textContent = "Authorizing $5.00";
         showState(stateProcessing);
 
         timers.push(setTimeout(() => {
-          procTitle.textContent = "Verifying $5.00\u2026";
-          procSub.textContent = "Checking if you actually have five bucks";
+          procTitle.textContent = "Confirming payment\u2026";
+          procSub.textContent = "Completing transaction";
         }, 700));
 
         timers.push(setTimeout(() => {
           ringBox.classList.add("done");
-          procTitle.textContent = "Approved";
-          procSub.textContent = "Wait, never mind \u2014 it\u2019s free";
+          procTitle.textContent = "Payment confirmed";
+          procSub.textContent = "$5.00 paid via Apple Pay";
         }, 1450));
 
         timers.push(setTimeout(() => {
           unlocked = true;
-          openBtn.textContent = "Download Game — Free";
+          openBtn.textContent = "Download Your Copy";
           showState(stateDone);
         }, 2150));
       });
